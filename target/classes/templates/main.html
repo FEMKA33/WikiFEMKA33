@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FEMKA33 | Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="main">
+<header>
+    <h1>FEMKA33</h1>
+    <p>Добро пожаловать в сообщество креативных умов 💜</p>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/register" th:if="${!loggedIn}">Регистрация</a>
+        <a href="/login" th:if="${!loggedIn}">Войти</a>
+        <a href="/profile" th:if="${loggedIn}">Профиль</a>
+    </nav>
+</header>
+
+<section class="topics">
+    <div class="card">💬 Чаты</div>
+    <div class="card">🧠 Разборы</div>
+    <div class="card">🎨 Арт</div>
+    <div class="card">🧩 Мемы</div>
+</section>
+
+<!-- Показываем разный контент в зависимости от входа -->
+<div th:if="${!loggedIn}">
+    <section class="register-banner">
+        <h2>Хочешь больше?</h2>
+        <p>Присоединись к FEMKA33 и получи доступ к секретным разделам 🔮</p>
+        <a href="/register" class="btn-glow">Присоединиться</a>
+    </section>
+</div>
+
+<div th:if="${loggedIn}">
+    <section class="extra-content">
+        <h2>🔥 Внутренний контент</h2>
+        <p>Добро пожаловать, <span th:text="${username}">Агент</span>!</p>
+        <div class="private">
+            <div class="card">📰 Новости сообщества</div>
+            <div class="card">💾 Репозитории</div>
+            <div class="card">📢 Форум</div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

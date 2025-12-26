@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ | Фильмы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #2b1055, #7597de);
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .form-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        input, textarea {
+            border-radius: 10px !important;
+        }
+
+        .table {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            border: none;
+        }
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border: none;
+        }
+        .btn-success:hover {
+            background-color: #157347;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-btn">← Назад</a>
+<h1>🎬 Управление фильмами</h1>
+
+<div class="form-container">
+    <form th:action="@{/admin/films/add}" method="post">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" class="form-control" name="title" placeholder="Название фильма" required>
+            </div>
+            <div class="col-md-6">
+                <input type="text" class="form-control" name="filmUrl" placeholder="Ссылка на фильм" required>
+            </div>
+            <div class="col-md-6">
+                <input type="text" class="form-control" name="imageUrl" placeholder="URL изображения">
+            </div>
+            <div class="col-md-3">
+                <input type="number" step="0.5" min="0" max="5" class="form-control" name="rating" placeholder="Оценка (0–5)">
+            </div>
+            <div class="col-12">
+                <textarea class="form-control" name="description" placeholder="Описание фильма" rows="3"></textarea>
+            </div>
+            <div class="col-12 text-center">
+                <button class="btn btn-success mt-3">Добавить фильм</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<table class="table table-hover text-center align-middle">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Оценка</th>
+        <th>Ссылка</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="film : ${films}">
+        <td th:text="${film.id}"></td>
+        <td th:text="${film.title}"></td>
+        <td th:text="${film.rating}"></td>
+        <td><a th:href="${film.filmUrl}" target="_blank" class="text-info">Открыть</a></td>
+        <td>
+            <form th:action="@{'/admin/films/delete/' + ${film.id}}" method="post" style="display:inline">
+                <button class="btn btn-danger btn-sm">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Музыка | WikiFEMKA33</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #1b0034, #5a189a);
+            font-family: "Segoe UI", sans-serif;
+            color: #fff;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+        .music-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 60px;
+        }
+
+        .music-card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 950px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            text-decoration: none;
+            color: white;
+        }
+
+        .music-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .music-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-right: 2px solid rgba(255,255,255,0.15);
+        }
+
+        .music-info {
+            flex: 1;
+            padding: 15px 25px;
+        }
+
+        .music-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .rating i {
+            color: gold;
+            font-size: 1.2rem;
+        }
+
+        .description {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back-btn">← Назад</a>
+
+<section class="hero">
+    <h1>🎵 Музыка FEMKA33</h1>
+    <p class="lead">Любимые альбомы, треки и саундтреки 🔥</p>
+</section>
+
+<section class="music-list">
+    <a class="music-card" th:each="music : ${musics}" th:href="${music.spotifyUrl}" target="_blank">
+        <img class="music-image" th:src="${music.imageUrl}" th:alt="${music.title}">
+        <div class="music-info">
+            <div class="music-title" th:text="${music.title}"></div>
+
+            <div class="rating">
+                <i class="fa-solid fa-star" th:each="i : ${#numbers.sequence(1, T(java.lang.Math).floor(music.rating))}"></i>
+                <i class="fa-solid fa-star-half-stroke" th:if="${music.rating % 1 >= 0.5}"></i>
+                <i class="fa-regular fa-star" th:each="i : ${#numbers.sequence(1, 5 - T(java.lang.Math).ceil(music.rating))}"></i>
+            </div>
+
+            <div class="description" th:text="${music.description}"></div>
+        </div>
+    </a>
+</section>
+
+<footer>© 2025 FEMKA33 | Музыка, что вдохновляет 🎶</footer>
+
+</body>
+</html>

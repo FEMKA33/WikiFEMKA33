@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модерация Помойки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+<div class="container mt-5">
+    <h2>Админ-панель: Помойка</h2>
+
+    <h4 class="mt-4">Ожидающие модерации</h4>
+    <table class="table table-dark table-striped">
+        <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Описание</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pendingPosts}">
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.content}"></td>
+            <td>
+                <a th:href="@{'/admin/pomoyka/approve/' + ${p.id}}" class="btn btn-success btn-sm">Одобрить</a>
+                <a th:href="@{'/admin/pomoyka/delete/' + ${p.id}}" class="btn btn-danger btn-sm">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h4 class="mt-5">Опубликованные</h4>
+    <table class="table table-dark table-striped">
+        <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Описание</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${approvedPosts}">
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.content}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

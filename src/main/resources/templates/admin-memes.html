@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ — Мемы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+<div class="container mt-5">
+    <h2 class="mb-4">Админ-панель: Мемы</h2>
+    <a href="/admin/meme" class="btn btn-success mb-3">Добавить мем</a>
+
+    <table class="table table-dark table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="meme : ${memes}">
+            <td th:text="${meme.id}"></td>
+            <td th:text="${meme.title}"></td>
+            <td th:text="${meme.description}"></td>
+            <td>
+                <a th:href="@{'/admin/meme/edit/' + ${meme.id}}" class="btn btn-warning btn-sm">Ред.</a>
+                <a th:href="@{'/admin/meme/delete/' + ${meme.id}}" class="btn btn-danger btn-sm">Удалить</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
